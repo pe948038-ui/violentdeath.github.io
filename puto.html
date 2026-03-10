@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIOLENT DEATH</title>
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+background:#000;
+color:#e6e6e6;
+font-family:Arial, Helvetica, sans-serif;
+overflow-x:hidden;
+}
+
+/* ANIMATED DARK BACKGROUND */
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:radial-gradient(circle at 20% 30%,rgba(120,0,0,0.4),transparent 40%),
+radial-gradient(circle at 80% 70%,rgba(70,0,0,0.5),transparent 40%),
+black;
+animation:moveFog 18s infinite alternate ease-in-out;
+z-index:-2;
+}
+
+@keyframes moveFog{
+0%{transform:scale(1) translate(0,0)}
+100%{transform:scale(1.2) translate(-60px,40px)}
+}
+
+/* SMOKE LAYER */
+.smoke{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+background:url("https://www.transparenttextures.com/patterns/foggy-birds.png");
+opacity:0.15;
+animation:smokeMove 40s linear infinite;
+z-index:-1;
+}
+
+@keyframes smokeMove{
+from{background-position:0 0}
+ to{background-position:1000px 600px}
+}
+
+header{
+height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+}
+
+/* LOGO */
+.logo{
+font-family:'Creepster', cursive;
+font-size:90px;
+letter-spacing:6px;
+color:#b30000;
+text-shadow:0 0 10px #ff0000,0 0 25px #990000,0 0 40px #550000;
+margin-bottom:20px;
+animation:logoGlitch 3s infinite;
+}
+
+@keyframes logoGlitch{
+0%{transform:skew(0deg)}
+20%{transform:skew(-2deg)}
+40%{transform:skew(2deg)}
+60%{transform:skew(-1deg)}
+80%{transform:skew(1deg)}
+100%{transform:skew(0deg)}
+}
+
+.tagline{
+margin-top:20px;
+font-size:22px;
+letter-spacing:2px;
+color:#bfbfbf;
+}
+
+/* YOUTUBE BUTTON */
+.listen-btn{
+display:inline-flex;
+align-items:center;
+gap:10px;
+margin-top:40px;
+padding:16px 44px;
+font-size:20px;
+letter-spacing:1px;
+background:#8b0000;
+color:white;
+text-decoration:none;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+animation:pulseRed 2s infinite;
+position:relative;
+}
+
+.listen-btn:hover{
+background:#cc0000;
+transform:scale(1.08);
+animation:none;
+}
+
+/* BLOOD DRIPS FROM BUTTON */
+.listen-btn::before,
+.listen-btn::after{
+content:"";
+position:absolute;
+bottom:-2px;
+width:4px;
+height:0;
+background:#ff0000;
+border-radius:2px;
+animation:bloodDrip 3s infinite ease-in;
+}
+
+.listen-btn::before{left:35%}
+.listen-btn::after{left:65%;animation-duration:3.5s}
+
+@keyframes bloodDrip{
+0%{height:0;opacity:0}
+25%{opacity:1}
+100%{height:22px;opacity:0}
+}
+
+/* PULSING RED GLOW */
+@keyframes pulseRed{
+0%{box-shadow:0 0 0px #ff0000}
+50%{box-shadow:0 0 18px #ff0000,0 0 30px #990000}
+100%{box-shadow:0 0 0px #ff0000}
+}
+
+/* YOUTUBE ICON */
+.yt-icon{
+width:22px;
+height:22px;
+fill:white;
+animation:ytGlitch 2s infinite;
+}
+
+@keyframes ytGlitch{
+0%{transform:translate(0,0)}
+20%{transform:translate(-1px,1px)}
+40%{transform:translate(1px,-1px)}
+60%{transform:translate(-1px,0)}
+80%{transform:translate(1px,1px)}
+100%{transform:translate(0,0)}
+}
+
+/* ABOUT SECTION */
+section{
+max-width:900px;
+margin:auto;
+padding:100px 20px;
+line-height:1.8;
+font-size:18px;
+}
+
+section h2{
+font-family:'Creepster', cursive;
+font-size:46px;
+color:#aa0000;
+margin-bottom:40px;
+text-align:center;
+letter-spacing:3px;
+}
+
+strong{color:#ff2b2b}
+
+.band-image{
+display:block;
+margin:60px auto 20px auto;
+max-width:420px;
+width:90%;
+filter:drop-shadow(0 0 12px #ff0000);
+}
+
+.release-cover{pointer-events:none;}
+
+.protected-img{
+user-select:none;
+-webkit-user-drag:none;
+pointer-events:auto;
+}
+
+
+
+/* RELEASES GRID */
+.releases-grid{
+max-width:900px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:40px;
+justify-items:center;
+}
+
+.release-card{
+text-align:center;
+}
+
+
+
+.release-title{
+font-family:'Bebas Neue',sans-serif;
+font-size:28px;
+letter-spacing:2px;
+color:#e6e6e6;
+}
+
+.release-year{
+color:#999;
+font-size:16px;
+letter-spacing:2px;
+}
+
+
+footer{
+text-align:center;
+padding:40px;
+color:#777;
+font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<div class="smoke"></div>
+
+<header>
+<div class="logo">VIOLENT DEATH</div>
+<div class="tagline">One Man Death Metal Project by J. Iniestra</div>
+
+<a id="ytButton" class="listen-btn" href="https://www.youtube.com/@VIOLENTDEATH-f2g" target="_blank">
+<svg class="yt-icon" viewBox="0 0 24 24">
+<path d="M23.5 6.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.4-1C16.8 2.5 12 2.5 12 2.5h0s-4.8 0-8.2.4c-.5.1-1.5.1-2.4 1C.7 4.6.5 6.2.5 6.2S0 8.1 0 10v1.8c0 1.9.5 3.8.5 3.8s.2 1.6.9 2.3c.9.9 2.1.9 2.6 1 1.9.2 8 .4 8 .4s4.8 0 8.2-.4c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.3.9-2.3s.5-1.9.5-3.8V10c0-1.9-.5-3.8-.5-3.8zM9.6 14.5V7.8l6.5 3.4-6.5 3.3z"/>
+</svg>
+LISTEN ON YOUTUBE
+</a>
+
+
+
+</header>
+
+<section>
+<h2>About Violent Death</h2>
+
+<p>
+In the shadows of musical creation, <strong>VIOLENT DEATH</strong> was born, a project forged by the determination and artistic vision of <strong>J. Iniestra</strong>. Here, there are no concessions or creative compromises: every riff, every drum hit, and every musical line springs from a single mind determined to transform long-postponed ideas into sonic reality.
+</p>
+
+<p>
+For years, many of these songs existed as compositions that J. Iniestra dreamed of recording with other musicians. They were tracks conceived to come to life collaboratively, in studios and rehearsal rooms where different visions would converge to shape something powerful. However, artistic differences and musical paths that never aligned left those recordings suspended in time.
+</p>
+
+<p>
+But good ideas don't disappear. They remain, waiting for the right moment to emerge.
+</p>
+
+<p>
+Thus, <strong>VIOLENT DEATH</strong> was born: as an act of creative independence. A project where J. Iniestra takes complete control of the process, playing all the instruments and producing each song so that these compositions finally see the light of day exactly as they were envisioned from the beginning.
+</p>
+
+<p>
+The result is a direct, honest, and unfiltered work. A space where heavy riffs, dark atmospheres, and raw energy come together to materialize music that remained silent for a long time.
+</p>
+
+<p><strong>VIOLENT DEATH is not just a musical project. It is the manifestation of songs that refused to disappear.</strong></p>
+
+</section>
+
+<section id="releases">
+<h2>Releases</h2>
+
+<div class="releases-grid">
+
+<div class="release-card">
+
+<div class="release-title">EXTREMELY VIOLENT REACTION</div>
+<div class="release-year">2026</div>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+© VIOLENT DEATH
+</footer>
+
+<audio id="metalClick">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=metal-clang-124194.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const btn = document.getElementById('ytButton');
+const sound = document.getElementById('metalClick');
+
+if (btn) {
+  btn.addEventListener('click', () => {
+    if (!sound) return;
+    sound.currentTime = 0;
+    sound.play().catch(() => {});
+  });
+}
+const upload = document.getElementById('releaseUpload');
+const preview = document.getElementById('releasePreview');
+
+if(upload){
+  upload.addEventListener('change', e => {
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev){
+      preview.src = ev.target.result;
+      preview.style.display = 'block';
+    }
+    reader.readAsDataURL(file);
+  });
+}
+// basic protection against saving images
+const protectedImages = document.querySelectorAll('.protected-img');
+
+protectedImages.forEach(img=>{
+  img.addEventListener('contextmenu', e=>e.preventDefault());
+  img.addEventListener('dragstart', e=>e.preventDefault());
+});
+
+// disable right click everywhere
+window.addEventListener('contextmenu', function(e){
+  e.preventDefault();
+});
+
+// block common save shortcuts
+window.addEventListener('keydown', function(e){
+  if(e.ctrlKey && (e.key === 's' || e.key === 'S' || e.key === 'u' || e.key === 'U')){
+    e.preventDefault();
+  }
+  if(e.key === 'F12'){
+    e.preventDefault();
+  }
+});
+</script>
+
+</body>
+</html>
